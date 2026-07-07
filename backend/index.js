@@ -1,7 +1,11 @@
 const express = require('express');
+const cors = require('cors'); // 🎯 1. เพิ่มตัวปลดล็อคข้อมูลข้ามพอร์ต
 const { pool, initDb } = require('./db');
 
 const app = express();
+
+// 🎯 2. เปิดใช้งาน CORS และ express.json() บรรทัดบนๆ
+app.use(cors()); 
 app.use(express.json());
 
 // ตรวจสอบฐานข้อมูลเมื่อเปิดเซิร์ฟเวอร์
@@ -33,9 +37,16 @@ app.get('/api/books/:id', async (req, res) => {
   }
 });
 
-// 4. POST /api/books - เพิ่มข้อมูลหนังสือใหม่
+// 4. POST /api/books - เพิ่มข้อมูลหนังสือใหม่ (เพิ่มตัวดักแก้บั๊ก Null ให้แล้วครับ)
 app.post('/api/books', async (req, res) => {
+  // ดึงข้อมูลจากหน้าบ้าน
   const { isbn, title, author, category, year, status } = req.body;
+  
+  // 🎯 ดักจับ: ถ้าไม่มี isbn หรือดันส่งมาเป็นค่าว่าง ให้เตะกลับทันที ไม่ต้องรอให้ DB Error
+  if (!isbn || isbn === '') {
+    return res.status(400).json({ error: 'ISBN is required and cannot be null' });
+  }
+
   try {
     const result = await pool.query(
       'INSERT INTO books (isbn, title, author, category, year, status) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',
@@ -73,7 +84,7 @@ app.delete('/api/books/:id', async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3001; // <-- เปลี่ยนจาก 5000 เป็น 3001 ตรงนี้ครับ
+const PORT = process.env.PORT || 3001; 
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
