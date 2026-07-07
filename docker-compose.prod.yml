@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: libuser
+      POSTGRES_PASSWORD: libpassword
+      POSTGRES_DB: libbook_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    image: 68319010009-star/libbook-api:latest
+    ports:
+      - "5000:5000"
+    environment:
+      DB_USER: libuser
+      DB_PASSWORD: libpassword
+      DB_DATABASE: libbook_db
+      DB_HOST: db
+      DB_PORT: 5432
+    depends_on:
+      - db
+
+  frontend:
+    image: 68319010009-star/libbook-web:latest
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
