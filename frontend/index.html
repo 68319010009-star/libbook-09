@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกข้อมูลหนังสือห้องสมุด (libbook)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+</head>
+<body>
+    <header>
+        <h2>📚 ระบบบันทึกข้อมูลหนังสือห้องสมุด (libbook)</h2>
+        <p><strong>ผู้พัฒนา:</strong> นายสมชาย สายโค้ด | <strong>รหัสนักศึกษา:</strong> 66XXXXXXX</p>
+    </header>
+    <hr>
+
+    <h3>➕ เพิ่ม / แก้ไขหนังสือ</h3>
+    <form id="bookForm">
+        <label>เลขทะเบียน / ISBN:</label>
+        <input type="text" id="isbn" required placeholder="เช่น 9786160841234">
+        
+        <label>ชื่อหนังสือ:</label>
+        <input type="text" id="title" required>
+
+        <label>ผู้แต่ง:</label>
+        <input type="text" id="author" required>
+
+        <label>หมวดหมู่:</label>
+        <input type="text" id="category" required>
+
+        <label>ปีที่พิมพ์:</label>
+        <input type="number" id="year" required>
+
+        <label>สถานะ:</label>
+        <select id="status">
+            <option value="พร้อมให้ยืม">พร้อมให้ยืม</option>
+            <option value="ถูกยืม">ถูกยืม</option>
+            <option value="ชำรุด">ชำรุด</option>
+        </select>
+        <button type="submit">บันทึกข้อมูล</button>
+    </form>
+
+    <hr>
+    <h3>📋 รายการหนังสือในระบบ</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ISBN</th>
+                <th>ชื่อหนังสือ</th>
+                <th>ผู้แต่ง</th>
+                <th>หมวดหมู่</th>
+                <th>ปีที่พิมพ์</th>
+                <th>สถานะ</th>
+                <th>จัดการ</th>
+            </tr>
+        </thead>
+        <tbody id="bookTableBody"></tbody>
+    </table>
+
+    <script src="app.js"></script>
+</body>
+</html>
